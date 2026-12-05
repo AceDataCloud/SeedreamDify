@@ -539,27 +539,30 @@ def adapt_parameters(tool: str, params: dict[str, Any], endpoint: dict[str, Any]
 def finalize_payload(
     tool: str, body: dict[str, Any], values: dict[str, Any], endpoint: dict[str, Any]
 ) -> dict[str, Any]:
-    if endpoint["path"].endswith("/images"):
-        operation = endpoint["operation"]
-        if operation in ["edit", "decompose"] and not body.get("image"):
-            raise ValueError("A reference image is required.")
-        if operation != "decompose" and not body.get("prompt"):
-            raise ValueError("A prompt is required.")
-        pro = body.get("model") == "doubao-seedream-5-0-pro-260628"
-        if pro:
-            body.pop("stream", None)
-            images = body.get("image", [])
-            images = images if isinstance(images, list) else [images]
-            if len(images) > 10:
-                raise ValueError("Seedream 5.0 Pro accepts at most 10 reference images.")
-            if body.get("sequential_image_generation") == "auto" or body.get("tools"):
-                raise ValueError(
-                    "Sequential generation and web search require a supporting Lite model."
-                )
-        elif body.get("background") or body.get("layer_decomposition"):
-            raise ValueError("Layer decomposition and background control require Seedream 5.0 Pro.")
-        if body.get("layer_decomposition") and body.get("background"):
-            raise ValueError("Layer decomposition and background control cannot be combined.")
-        if body.get("background") == "transparent":
-            body["output_format"] = "png"
+    if endpoint["path"] != "/seedream/images":
+        return body
+
+    operation = endpoint["operation"]
+    model = body.get("model")
+    decompose = body.get("layer_decomposition") is True
+    if (operation == "edit" or decompose) and not body.get("image"):
+        raise ValueError("A reference image is required.")
+    if not decompose and not body.get("prompt"):
+        raise ValueError("A prompt is required.")
+
+    if model in {
+        "doubao-seedream-5-0-pro-260628",
+        "doubao-seedream-5-5-261028",
+        "doubao-seedream-5-0-flash-260915",
+    }:
+        body.pop("stream", None)
+        images = body.get("image", [])
+        images = images if isinstance(images, list) else [images]
+        if decompose and len(images) != 1:
+            raise ValueError("Layer decomposition requires exactly one reference image.")
+
+    if body.get("background") == "transparent":
+        if model == "doubao-seedream-5-0-flash-260915" and not body.get("image"):
+            raise ValueError("Flash transparent output requires a transparent reference image.")
+        body["output_format"] = "png"
     return body

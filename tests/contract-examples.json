@@ -56,5 +56,184 @@
       ]
     },
     "read_only": true
+  },
+  {
+    "name": "seedream-55-generates-transparent-2k",
+    "tool": "seedream_generate_image",
+    "inputs": {
+      "model": "doubao-seedream-5-5-261028",
+      "prompt": "An illustration",
+      "background": "transparent"
+    },
+    "method": "POST",
+    "path": "/seedream/images",
+    "async": true,
+    "body": {
+      "model": "doubao-seedream-5-5-261028",
+      "size": "2K",
+      "output_format": "png",
+      "background": "transparent",
+      "async": true,
+      "response_format": "url"
+    },
+    "absent": [
+      "stream"
+    ]
+  },
+  {
+    "name": "seedream-flash-edits-with-original-reference",
+    "tool": "seedream_edit_image",
+    "inputs": {
+      "model": "doubao-seedream-5-0-flash-260915",
+      "prompt": "Edit",
+      "image": "[\"https://example.org/reference.png\"]",
+      "background": "transparent"
+    },
+    "method": "POST",
+    "path": "/seedream/images",
+    "body": {
+      "model": "doubao-seedream-5-0-flash-260915",
+      "image": [
+        "https://example.org/reference.png"
+      ],
+      "background": "transparent",
+      "output_format": "png",
+      "async": true
+    },
+    "absent": [
+      "stream"
+    ]
+  },
+  {
+    "name": "seedream-55-decomposition-controls",
+    "tool": "seedream_decompose_image",
+    "inputs": {
+      "model": "doubao-seedream-5-5-261028",
+      "image": "https://example.org/reference.png",
+      "layer_decomposition_options": "{\"max_images\":50,\"text_recognition\":true}"
+    },
+    "method": "POST",
+    "path": "/seedream/images",
+    "body": {
+      "model": "doubao-seedream-5-5-261028",
+      "size": "auto",
+      "layer_decomposition": true,
+      "layer_decomposition_options": {
+        "max_images": 50,
+        "text_recognition": true
+      }
+    },
+    "absent": [
+      "prompt",
+      "stream",
+      "background"
+    ]
+  },
+  {
+    "name": "seedream-flash-decomposes-one-image",
+    "tool": "seedream_decompose_image",
+    "inputs": {
+      "model": "doubao-seedream-5-0-flash-260915",
+      "image": "[\"https://example.org/reference.png\"]"
+    },
+    "method": "POST",
+    "path": "/seedream/images",
+    "body": {
+      "model": "doubao-seedream-5-0-flash-260915",
+      "size": "auto",
+      "layer_decomposition": true,
+      "image": [
+        "https://example.org/reference.png"
+      ]
+    },
+    "absent": [
+      "prompt",
+      "stream",
+      "background"
+    ]
+  },
+  {
+    "name": "seedream-pro-existing-decompose-with-prompt-and-2k",
+    "tool": "seedream_decompose_image",
+    "inputs": {
+      "image": "https://example.org/reference.png",
+      "prompt": "Isolate the text",
+      "size": "2K"
+    },
+    "method": "POST",
+    "path": "/seedream/images",
+    "body": {
+      "model": "doubao-seedream-5-0-pro-260628",
+      "size": "2K",
+      "prompt": "Isolate the text",
+      "layer_decomposition": true
+    }
+  },
+  {
+    "name": "seedream-flash-rejects-unsupported-size",
+    "tool": "seedream_generate_image",
+    "inputs": {
+      "model": "doubao-seedream-5-0-flash-260915",
+      "prompt": "Test",
+      "size": "4K"
+    },
+    "error": true
+  },
+  {
+    "name": "seedream-flash-rejects-transparent-text-only",
+    "tool": "seedream_generate_image",
+    "inputs": {
+      "model": "doubao-seedream-5-0-flash-260915",
+      "prompt": "Test",
+      "background": "transparent"
+    },
+    "error": true
+  },
+  {
+    "name": "seedream-pro-rejects-55-options",
+    "tool": "seedream_decompose_image",
+    "inputs": {
+      "image": "https://example.org/reference.png",
+      "layer_decomposition_options": {
+        "max_images": 20
+      }
+    },
+    "error": true
+  },
+  {
+    "name": "seedream-55-rejects-excess-layers",
+    "tool": "seedream_decompose_image",
+    "inputs": {
+      "model": "doubao-seedream-5-5-261028",
+      "image": "https://example.org/reference.png",
+      "layer_decomposition_options": {
+        "max_images": 101
+      }
+    },
+    "error": true
+  },
+  {
+    "name": "seedream-55-rejects-multiple-layer-references",
+    "tool": "seedream_decompose_image",
+    "inputs": {
+      "model": "doubao-seedream-5-5-261028",
+      "image": [
+        "https://example.org/a.png",
+        "https://example.org/b.png"
+      ]
+    },
+    "error": true
+  },
+  {
+    "name": "seedream-55-rejects-fast-prompt-optimization",
+    "tool": "seedream_generate_image",
+    "inputs": {
+      "model": "doubao-seedream-5-5-261028",
+      "prompt": "Test",
+      "optimize_prompt_options": {
+        "mode": "fast"
+      }
+    },
+    "error": true
   }
 ]

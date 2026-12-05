@@ -20,11 +20,11 @@ parameters:
     en_US: Model
     zh_Hans: 模型
   human_description:
-    en_US: Select a model currently supported by this API. Availability and pricing
-      depend on the chosen model.
-    zh_Hans: 完整模型 ID。5.0 Pro 支持单图、精确编辑、透明背景和图层拆分；5.0 Lite 支持单图、组图、流式输出与联网搜索。
-  llm_description: Select a model currently supported by this API. Availability and
-    pricing depend on the chosen model.
+    en_US: Select a Seedream model. Model access and pricing depend on your Ace Data
+      Cloud account.
+    zh_Hans: 选择 Seedream 模型。可用性和价格取决于 Ace Data Cloud 账号。
+  llm_description: Select a Seedream model. Model access and pricing depend on your
+    Ace Data Cloud account.
   default: doubao-seedream-5-0-lite-260128
   options:
   - value: doubao-seedream-5-0-pro-260628
@@ -35,6 +35,14 @@ parameters:
     label:
       en_US: doubao-seedream-5-0-lite-260128
       zh_Hans: doubao-seedream-5-0-lite-260128
+  - value: doubao-seedream-5-5-261028
+    label:
+      en_US: doubao-seedream-5-5-261028
+      zh_Hans: doubao-seedream-5-5-261028
+  - value: doubao-seedream-5-0-flash-260915
+    label:
+      en_US: doubao-seedream-5-0-flash-260915
+      zh_Hans: doubao-seedream-5-0-flash-260915
   - value: doubao-seedream-4-0-250828
     label:
       en_US: doubao-seedream-4-0-250828
@@ -51,9 +59,11 @@ parameters:
     en_US: Prompt
     zh_Hans: 提示词
   human_description:
-    en_US: Text prompt describing the edit.
-    zh_Hans: 图片生成或编辑提示词。仅在 5.0 Pro 图层拆分模式下可省略；省略时自动识别并拆分主要元素。
-  llm_description: Text prompt describing the edit.
+    en_US: Describe the output. For layer decomposition, omit the prompt to split
+      the main elements automatically.
+    zh_Hans: 描述所需结果。拆分图层时可省略提示词，自动分离主要元素。
+  llm_description: Describe the output. For layer decomposition, omit the prompt to
+    split the main elements automatically.
 - name: image
   type: string
   required: false
@@ -62,10 +72,12 @@ parameters:
     en_US: Image
     zh_Hans: 参考图片
   human_description:
-    en_US: Set image. Enter a JSON array or object where applicable.
-    zh_Hans: 参考图片，支持单个 URL/Base64 字符串或字符串数组。5.0 Pro 普通模式最多 10 张、图层拆分恰好 1 张；5.0 Lite/4.x
-      最多 14 张。单张图片最大 30MB。 数组或对象请使用 JSON 格式。
-  llm_description: Set image. Enter a JSON array or object where applicable.
+    en_US: Use a URL, Base64 string or JSON array. Decomposition requires one image.
+      Seedream 5.5, 5.0 Pro and Flash accept up to ten references for other operations.
+    zh_Hans: 输入 URL、Base64 字符串或 JSON 数组。图层拆分只接受一张图片。Seedream 5.5、5.0 Pro 和 Flash 的其余操作最多接受十张参考图。
+  llm_description: Use a URL, Base64 string or JSON array. Decomposition requires
+    one image. Seedream 5.5, 5.0 Pro and Flash accept up to ten references for other
+    operations.
 - name: size
   type: string
   required: false
@@ -74,10 +86,11 @@ parameters:
     en_US: Size
     zh_Hans: 尺寸
   human_description:
-    en_US: Optional image size.
-    zh_Hans: 输出尺寸。5.0 Pro 普通模式支持 1K/1.5K/2K 或合法像素值，拆层支持 auto/1K/1.5K/2K；5.0 Lite 支持
-      2K/3K/4K 或合法像素值。
-  llm_description: Optional image size.
+    en_US: Use 1K, 1.5K or 2K for 5.5, Pro and Flash. Lite supports 2K, 3K and 4K.
+      Supported pixel dimensions can also be entered.
+    zh_Hans: 5.5、Pro 和 Flash 支持 1K、1.5K 或 2K。Lite 支持 2K、3K 和 4K。也可输入模型支持的像素尺寸。
+  llm_description: Use 1K, 1.5K or 2K for 5.5, Pro and Flash. Lite supports 2K, 3K
+    and 4K. Supported pixel dimensions can also be entered.
   default: 2K
 - name: sequential_image_generation
   type: select
@@ -166,12 +179,11 @@ parameters:
     en_US: Optimize Prompt Options
     zh_Hans: 提示词优化设置
   human_description:
-    en_US: Set optimize prompt options. Enter a JSON object. Enter a JSON array or
-      object where applicable.
-    zh_Hans: 提示词优化配置。5.0 Pro 支持 standard/fast；5.0 Lite 与 4.5 仅支持 standard；4.0 支持 standard/fast。
-      请填写 JSON 对象。 数组或对象请使用 JSON 格式。
-  llm_description: Set optimize prompt options. Enter a JSON object. Enter a JSON
-    array or object where applicable.
+    en_US: Use a JSON object. 5.0 Pro and 4.0 accept standard or fast. 5.5, Flash,
+      Lite and 4.5 accept standard.
+    zh_Hans: 填写 JSON 对象。5.0 Pro 和 4.0 支持 standard 或 fast。5.5、Flash、Lite 和 4.5 支持 standard。
+  llm_description: Use a JSON object. 5.0 Pro and 4.0 accept standard or fast. 5.5,
+    Flash, Lite and 4.5 accept standard.
 - name: callback_url
   type: string
   required: false
@@ -191,9 +203,24 @@ parameters:
     en_US: Layer Decomposition
     zh_Hans: 图层分解
   human_description:
-    en_US: Set layer decomposition for this operation.
-    zh_Hans: 设置图层分解。
-  llm_description: Set layer decomposition for this operation.
+    en_US: Split one reference image with 5.5, Pro or Flash. The dedicated Decompose
+      Image tool also supports this operation.
+    zh_Hans: 用 5.5、Pro 或 Flash 拆分单张参考图。也可使用专门的图层拆分工具。
+  llm_description: Split one reference image with 5.5, Pro or Flash. The dedicated
+    Decompose Image tool also supports this operation.
+- name: layer_decomposition_options
+  type: string
+  required: false
+  form: form
+  label:
+    en_US: Layer Decomposition Options
+    zh_Hans: 图层拆分设置
+  human_description:
+    en_US: Only for Seedream 5.5 decomposition. Enter a JSON object with max_images
+      (2–100, including the background) and optional text_recognition.
+    zh_Hans: 仅适用于 Seedream 5.5 拆层。填写 JSON 对象，可设 max_images（2–100 张，包含底图）及 text_recognition。
+  llm_description: Only for Seedream 5.5 decomposition. Enter a JSON object with max_images
+    (2–100, including the background) and optional text_recognition.
 - name: background
   type: select
   required: false
@@ -202,10 +229,19 @@ parameters:
     en_US: Background
     zh_Hans: 背景
   human_description:
-    en_US: Pro-only transparent or opaque background mode.
-    zh_Hans: 5.0 Pro 单图编辑的背景模式。transparent 仅支持输入一张带透明通道的 PNG，且输出必须为 PNG；opaque 为普通不透明背景。
-  llm_description: Pro-only transparent or opaque background mode.
+    en_US: 5.5 supports auto, transparent and opaque. Pro and Flash support transparent
+      and opaque. Flash transparency needs a reference image with an alpha channel.
+      Transparent output uses PNG.
+    zh_Hans: 5.5 支持 auto、transparent 和 opaque。Pro 和 Flash 支持 transparent 和 opaque。Flash
+      透明输出需要带 Alpha 通道的参考图。透明输出使用 PNG。
+  llm_description: 5.5 supports auto, transparent and opaque. Pro and Flash support
+    transparent and opaque. Flash transparency needs a reference image with an alpha
+    channel. Transparent output uses PNG.
   options:
+  - value: auto
+    label:
+      en_US: auto
+      zh_Hans: auto
   - value: transparent
     label:
       en_US: transparent

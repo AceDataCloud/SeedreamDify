@@ -2,17 +2,15 @@
 
 # Seedream for Dify: step-by-step guide
 
-Generate a Seedream image. This guide takes you from your first API key to the result in a Dify Workflow. Screenshots use Dify CE 1.17.1 in English; later versions may move the same controls.
+Generate a Seedream image. This guide takes you from your first API key to the result in a Dify Workflow. Ace Data Cloud publishes this independent integration and claims no affiliation with or endorsement by ByteDance. Credential screens may look different depending on your Dify version.
 
 [Read in Simplified Chinese](README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=seedreamdify_readme_pricing)
 
 ## 1. Install the correct plugin
 
-Open [Seedream by acedatacloud](https://marketplace.dify.ai/plugin/acedatacloud/seedream) in Dify Marketplace. Check the author is **acedatacloud**, choose **Install**, and select your Dify workspace. In your Dify workspace, open **Integrations → Tools → Tool Plugin** and select **Seedream**. Its card should say **From Marketplace**.
+Open [Seedream by acedatacloud](https://marketplace.dify.ai/plugin/acedatacloud/seedream) in Dify Marketplace. Check the author is **acedatacloud**, choose **Install**, and select your Dify workspace. In your Dify workspace, open **Integrations → Tools → Tool Plugin** and select **Seedream by Ace Data Cloud**. Its card should say **From Marketplace**.
 
 If your Dify server cannot open Marketplace, ask its administrator to enable outbound access and plugin installation. The plugin needs HTTPS to `api.acedata.cloud`.
-
-![Installed plugin in Dify](https://raw.githubusercontent.com/AceDataCloud/SeedreamDify/08cf9ea3af8e1d143d027765444152a288e8778b/_assets/tutorial/01-installed.png)
 
 ## 2. Get an API key with the correct access
 
@@ -30,7 +28,7 @@ Copy only the token string. Do not add `Bearer `, quotation marks, or the screen
 
 ## 3. Authorize Seedream in Dify
 
-1. Open **Integrations → Tools → Tool Plugin → Seedream**.
+1. Open **Integrations → Tools → Tool Plugin → Seedream by Ace Data Cloud**.
 2. Click **API Key Authorization Configuration**. If an authorization already exists, click **1 Authorization** first, then the configuration button.
 3. Enter an **Authorization Name**, such as `Ace Data Cloud`, and paste the copied token into **Ace Data Cloud Bearer Token**.
 4. Choose who may use the credential and click **Save**. Never put a key in a prompt or workflow export.
@@ -43,9 +41,7 @@ Open **Studio → Create → Create from Blank → Workflow**, name it, and crea
 
 **Start → Seedream Generate Image → Seedream Retrieve Task → Output**.
 
-Use the **+** button to add a **Tool**, select this plugin, and choose the exact action above. Rename the generation node **Seedream** and the query node **Retrieve completed task** to match the screenshots. Leave Start inputs empty for this fixed first example. Keep **Retry on Failure** off on the generation node.
-
-![Workflow connections](https://raw.githubusercontent.com/AceDataCloud/SeedreamDify/08cf9ea3af8e1d143d027765444152a288e8778b/_assets/tutorial/03-workflow.png)
+Use the **+** button to add a **Tool**, select this plugin, and choose the exact action above. Rename the generation node **Seedream** and the query node **Retrieve completed task** so both steps are recognizable in the Output node. Leave Start inputs empty for this fixed first example. Keep **Retry on Failure** off on the generation node.
 
 Select **Seedream Generate Image** and set these fields. Leave unmentioned optional fields empty.
 
@@ -61,15 +57,11 @@ Select **Seedream Generate Image** and set these fields. Leave unmentioned optio
 A studio headshot of a fictional adult person with short dark hair, looking straight at the camera, neutral expression, plain light gray background, natural lighting, photorealistic, no text.
 ```
 
-This example uses Seedream 5.0 Lite at 2K. Editing needs the **Image** reference input; layer decomposition is a different Pro-only operation. Do not enable Pro-only background/layer settings for this Lite quickstart.
-
-![Fill the generation or search parameters](https://raw.githubusercontent.com/AceDataCloud/SeedreamDify/08cf9ea3af8e1d143d027765444152a288e8778b/_assets/tutorial/03-configure.png)
+This example uses Seedream 5.0 Lite at 2K. Editing needs the **Image** reference input. Use 5.5, 5.0 Pro, or 5.0 Flash to decompose one reference image. On 5.5, **Layer Decomposition Options** accepts JSON with the output count (including the background) and text recognition. Leave background and decomposition fields empty for the Lite quickstart.
 
 ## 5. Wait for the same task and map the result
 
 Select **Seedream Retrieve Task**. In **Task ID**, click the variable picker (or type `/`) and choose **Seedream → task_id**. It must be the output variable from the generation node, not its name typed as plain text. Set **Wait up to seconds** to `240`; leave Trace ID empty for this example.
-
-![Task ID variable binding](https://raw.githubusercontent.com/AceDataCloud/SeedreamDify/08cf9ea3af8e1d143d027765444152a288e8778b/_assets/tutorial/04-task-id.png)
 
 Select **Output**, click **+** to add output fields, and choose the variables below from **Retrieve completed task**:
 
@@ -80,8 +72,6 @@ Select **Output**, click **+** to add output fields, and choose the variables be
 | task_id | task_id | String |
 | media_urls | media_urls | Array[String] |
 | result | result | Object |
-
-![Map the query outputs](https://raw.githubusercontent.com/AceDataCloud/SeedreamDify/08cf9ea3af8e1d143d027765444152a288e8778b/_assets/tutorial/05-output.png)
 
 Click **Test Run → Start Run**. Generation may finish before the bounded wait expires; otherwise `status=pending` is normal. **Do not rerun the whole workflow while it is pending**, because that submits a new generation. Copy its task ID and create a separate **Start → Seedream Retrieve Task → Output** workflow with that ID and a wait of 0 or 240. Query the same ID until `status=succeeded` and `success=true`; then open the links in `media_urls`. A green Dify workflow alone is not proof that the service task finished.
 
@@ -98,10 +88,6 @@ A completed result has this shape (the URL below illustrates the field; use your
   ]
 }
 ```
-
-![Actual completed Dify result](https://raw.githubusercontent.com/AceDataCloud/SeedreamDify/08cf9ea3af8e1d143d027765444152a288e8778b/_assets/tutorial/06-result.png)
-
-Actual run example; your task ID and media URL will differ.
 
 ## Troubleshooting
 
