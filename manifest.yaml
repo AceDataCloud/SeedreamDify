@@ -1,15 +1,15 @@
-version: 0.0.6
+version: 0.0.7
 type: plugin
 author: acedatacloud
 name: seedream
 label:
-  en_US: Seedream
-  zh_Hans: Seedream
-  ja_JP: Seedream
-  pt_BR: Seedream
+  en_US: Seedream by Ace Data Cloud
+  zh_Hans: Seedream（Ace Data Cloud）
+  ja_JP: Seedream by Ace Data Cloud
+  pt_BR: Seedream por Ace Data Cloud
 description:
-  en_US: Use the Ace Data Cloud Seedream APIs in Dify workflows.
-  zh_Hans: 在 Dify 工作流中使用 Ace Data Cloud Seedream API。
+  en_US: Generate, edit, and decompose images with the independent Ace Data Cloud integration for Seedream.
+  zh_Hans: 通过 Ace Data Cloud 的独立 Seedream 集成生成、编辑及拆分图片。
 icon: icon.png
 icon_dark: icon.png
 tags:

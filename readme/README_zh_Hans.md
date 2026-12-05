@@ -1,16 +1,14 @@
 # Seedream Dify 插件：手把手教程
 
-生成一张 Seedream 图片。从获取 Key 开始，按下面步骤在 Dify 中看到第一次结果。截图来自 Dify CE 1.17.1 英文界面；新版本可能调整菜单位置。
+生成一张 Seedream 图片。从获取 Key 开始，按下面步骤在 Dify 中看到第一次结果。Ace Data Cloud 提供此独立集成，未声称与字节跳动存在隶属关系或获得背书。凭据界面会因 Dify 版本而异。
 
 [English](https://github.com/AceDataCloud/SeedreamDify/blob/main/README.md) · [当前模型和价格](https://platform.acedata.cloud/models?utm_source=dify&utm_medium=referral&utm_campaign=evergreen&utm_content=seedreamdify_readme_pricing)
 
 ## 1. 安装正确的插件
 
-打开 [Seedream 官方市场页](https://marketplace.dify.ai/plugin/acedatacloud/seedream)，确认作者是 **acedatacloud**，点击 **Install（安装）**并选择你的 Dify 工作区。回到 Dify，进入 **Integrations（集成）→ Tools（工具）→ Tool Plugin（工具插件）**，找到 **Seedream**，卡片应显示 **From Marketplace**。
+打开 [Seedream 官方市场页](https://marketplace.dify.ai/plugin/acedatacloud/seedream)，确认作者是 **acedatacloud**，点击 **Install（安装）**并选择你的 Dify 工作区。回到 Dify，进入 **Integrations（集成）→ Tools（工具）→ Tool Plugin（工具插件）**，找到 **Seedream by Ace Data Cloud**，卡片应显示 **From Marketplace**。
 
 如果无法访问市场，请让 Dify 管理员检查安装权限和网络；插件需要能通过 HTTPS 连接 `api.acedata.cloud`。
-
-![Installed plugin in Dify](https://raw.githubusercontent.com/AceDataCloud/SeedreamDify/08cf9ea3af8e1d143d027765444152a288e8778b/_assets/tutorial/01-installed.png)
 
 ## 2. 获取能调用该服务的 API Key
 
@@ -28,7 +26,7 @@ Dify 只粘贴复制出的 Token 字符串，不加 `Bearer `、引号或截图�
 
 ## 3. 在 Dify 中保存凭据
 
-1. 进入 **Integrations → Tools → Tool Plugin → Seedream**。
+1. 进入 **Integrations → Tools → Tool Plugin → Seedream by Ace Data Cloud**。
 2. 点击 **API Key Authorization Configuration（API Key 授权配置）**。如果已有凭据，先点 **1 Authorization**，再进入配置。
 3. **Authorization Name（授权名称）**填写 `Ace Data Cloud`；**Ace Data Cloud Bearer Token** 填刚复制的 Key。
 4. 选择谁可以使用该凭据，点 **Save（保存）**。不要把 Key 放进提示词或导出的工作流。
@@ -41,9 +39,7 @@ Dify 只粘贴复制出的 Token 字符串，不加 `Bearer `、引号或截图�
 
 **Start → Seedream Generate Image（Seedream 生成图片） → Seedream Retrieve Task（查询任务） → Output**。
 
-把生成节点重命名为 **Seedream**，查询节点命名为 **Retrieve completed task**，便于对照截图。首跑先用固定参数，Start 不用加输入。生成节点的 **Retry on Failure（失败重试）**保持关闭。
-
-![节点连线总览](https://raw.githubusercontent.com/AceDataCloud/SeedreamDify/08cf9ea3af8e1d143d027765444152a288e8778b/_assets/tutorial/03-workflow.png)
+把生成节点重命名为 **Seedream**，查询节点命名为 **Retrieve completed task**，方便在输出节点识别两步。首跑先用固定参数，Start 不用加输入。生成节点的 **Retry on Failure（失败重试）**保持关闭。
 
 选中生成/调用节点，按表填写；没有列出的可选参数先留空。
 
@@ -59,15 +55,11 @@ Dify 只粘贴复制出的 Token 字符串，不加 `Bearer `、引号或截图�
 A studio headshot of a fictional adult person with short dark hair, looking straight at the camera, neutral expression, plain light gray background, natural lighting, photorealistic, no text.
 ```
 
-该案例使用 Seedream 5.0 Lite 和 2K。编辑需要参考图片；图层分解是独立的 Pro 功能，不要在 Lite 首跑中启用仅限 Pro 的背景或分层设置。
-
-![填写实际参数](https://raw.githubusercontent.com/AceDataCloud/SeedreamDify/08cf9ea3af8e1d143d027765444152a288e8778b/_assets/tutorial/03-configure.png)
+该案例使用 Seedream 5.0 Lite 和 2K。编辑需要参考图片。图层拆分支持 5.5、5.0 Pro 和 5.0 Flash，使用一张参考图。5.5 可用 JSON 设置拆分张数（含底图）和文字识别。保持 Lite 示例的背景及拆层选项为空。
 
 ## 5. 绑定同一个任务并等待结果
 
 选中 **Seedream Retrieve Task**。在 **Task ID（任务 ID）**框点击变量选择器（或输入 `/`），选择 **Seedream → task_id**。必须选生成节点的输出变量，不能把变量名称作为普通文字输入。**Wait up to seconds（最长等待秒数）**填 `240`，本例 Trace ID 留空。
-
-![选择生成节点的task_id变量](https://raw.githubusercontent.com/AceDataCloud/SeedreamDify/08cf9ea3af8e1d143d027765444152a288e8778b/_assets/tutorial/04-task-id.png)
 
 选中 **Output**，点击 **+** 添加以下输出，并从 **Retrieve completed task** 节点选择对应变量：
 
@@ -78,8 +70,6 @@ A studio headshot of a fictional adult person with short dark hair, looking stra
 | task_id | task_id | String |
 | media_urls | media_urls | Array[String] |
 | result | result | Object |
-
-![输出变量映射](https://raw.githubusercontent.com/AceDataCloud/SeedreamDify/08cf9ea3af8e1d143d027765444152a288e8778b/_assets/tutorial/05-output.png)
 
 点击 **Test Run → Start Run**。如果 240 秒内未生成完，返回 `status=pending` 是正常情况。**不要重跑整个工作流**，否则会再次提交生成。复制已有 task_id，另建 **Start → Seedream Retrieve Task → Output**，Task ID 填原来的值，等待填 0 或 240；只查询这个任务，直到 `status=succeeded` 且 `success=true`，再打开 `media_urls` 中的链接。Dify 流程绿色成功不等于服务任务已经完成。
 
@@ -96,10 +86,6 @@ A studio headshot of a fictional adult person with short dark hair, looking stra
   ]
 }
 ```
-
-![真实Dify成功结果](https://raw.githubusercontent.com/AceDataCloud/SeedreamDify/08cf9ea3af8e1d143d027765444152a288e8778b/_assets/tutorial/06-result.png)
-
-实际运行示例；你的任务 ID 和链接会不同。
 
 ## 常见问题
 
