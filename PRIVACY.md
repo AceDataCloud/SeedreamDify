@@ -1,6 +1,6 @@
 # Privacy policy — Seedream by Ace Data Cloud
 
-Ace Data Cloud publishes this independent integration and claims no affiliation with or endorsement by ByteDance. The plugin icon is original artwork for this integration.
+Ace Data Cloud publishes this independent integration and claims no affiliation with or endorsement by ByteDance.
 
 Effective date: 2026-10-07. Maintainer/contact: Ace Data Cloud, dev@acedata.cloud.
 
