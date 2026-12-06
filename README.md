@@ -1,24 +1,24 @@
 # Seedream for Dify
 
-Generate a Seedream image. Ace Data Cloud publishes this independent integration and claims no affiliation with or endorsement by ByteDance.
+Generate and edit Seedream images. Use the decomposition tool to extract layers from an image. Ace Data Cloud publishes this independent integration and claims no affiliation with or endorsement by ByteDance.
 
-[Read in Simplified Chinese](https://github.com/AceDataCloud/SeedreamDify/blob/main/readme/README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)
+[Simplified Chinese](https://github.com/AceDataCloud/SeedreamDify/blob/main/readme/README_zh_Hans.md) · [Service and pricing](https://platform.acedata.cloud/services/a0a296f0-22de-422b-943d-1c623a73b8dd?utm_source=dify&utm_medium=referral&utm_campaign=evergreen) · [Download workflow](https://raw.githubusercontent.com/AceDataCloud/SeedreamDify/main/docs/quickstart.dify.yml)
 
 ## 1. Install
 
-Open [Seedream](https://marketplace.dify.ai/plugin/acedatacloud/seedream) in Dify Marketplace, choose **Install**, and select your workspace. In Dify, open **Integrations → Tools → Tool Plugin → Seedream**.
+Install [Seedream](https://marketplace.dify.ai/plugin/acedatacloud/seedream) from Dify Marketplace. For a local install, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/SeedreamDify/releases/latest) and choose **Plugins → Install Plugins → Local Package** if your workspace supports local packages.
 
-If your Dify server cannot open Marketplace, ask its administrator to enable outbound access and plugin installation. The plugin needs HTTPS to `api.acedata.cloud`.
+The plugin needs outbound HTTPS access to `api.acedata.cloud`.
 
 ## 2. Get an API key with the correct access
 
 1. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen).
-2. Find **General application**. Its API key can access multiple services your account is entitled to use. A service-specific key is limited to that service. For this tutorial, check **Seedream** access and current pricing/balance before generating.
-3. If the **General application** card shows no key, select **Create API Key** first. Then click the copy icon marked **1** below to reuse the selected key. To create a separate Dify key, click **Manage Keys** marked **2**, then **Create**.
+2. Find **General Application**. If it is missing, choose **Initialize General Application**. Its API key can access multiple services your account is entitled to use. A service-specific key is limited to that service. Before the first run, check **Seedream** access and current pricing and balance.
+3. If the **General Application** card shows no key, select **Create API Key** first. Then click the copy icon marked **1** below to reuse the selected key. To create a separate Dify key, click **Manage Keys** marked **2**, then **Create**.
 
 ![Copy an existing API key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/SeedreamDify/08cf9ea3af8e1d143d027765444152a288e8778b/_assets/tutorial/get-api-key-en.png)
 
-4. For a separate key created through **Manage Keys**, give it a name, such as `Dify tutorial`. Set expiration and usage/API restrictions only as needed, then click **Create**. Return to the key list or application card and copy the key. If **Allowed APIs** is enabled, include both the generation and task-query APIs used here: `/seedream/images`, `/seedream/tasks`.
+4. For a separate key created through **Manage Keys**, give it a name, such as `Dify`. Set expiration and usage/API restrictions only as needed, then click **Create**. Return to the key list or application card and copy the key. If **Allowed APIs** is enabled, include both the generation and task-query APIs used here: `/seedream/images`, `/seedream/tasks`.
 
 ![Create an optional separate key](https://raw.githubusercontent.com/AceDataCloud/SeedreamDify/08cf9ea3af8e1d143d027765444152a288e8778b/_assets/tutorial/create-api-key-en.png)
 
@@ -71,6 +71,8 @@ Select **Output**, click **+** to add output fields, and choose the variables be
 | media_urls | media_urls | Array[String] |
 | result | result | Object |
 
+![Map the query outputs](https://raw.githubusercontent.com/AceDataCloud/SeedreamDify/1da695792702b2375d737e3bd8cc937198e33f87/_assets/tutorial/05-output.png)
+
 Click **Test Run → Start Run**. Generation may finish before the bounded wait expires; otherwise `status=pending` is normal. **Do not rerun the whole workflow while it is pending**, because that submits a new generation. Copy its task ID and create a separate **Start → Seedream Retrieve Task → Output** workflow with that ID and a wait of 0 or 240. Query the same ID until `status=succeeded` and `success=true`; then open the links in `media_urls`. A green Dify workflow alone is not proof that the service task finished.
 
 ## 6. Check the expected output
@@ -92,7 +94,7 @@ A completed result has this shape (the URL below illustrates the field; use your
 | What you see | What to do |
 |---|---|
 | Authorization fails / 401 or 403 | Copy the full API token, remove `Bearer `, check service access, balance, expiration and Allowed APIs. |
-| Invalid parameter / 400 | Copy the exact example model, action, resolution and JSON shape. Do not combine unrelated action fields. |
+| Invalid parameter / 400 | Check the image size supported by the selected model. For an edit, use the edit tool and supply the reference image. |
 | `pending` or an empty media list | Query the same task ID again. Never regenerate just to poll. |
 | HTTP 429 | Wait, reduce concurrency and check service limits; do not enable automatic paid retries. |
 | Timeout / 5xx / failed task | Inspect the original task or request history before resubmitting. Contact support with task/trace ID, never your key. |
