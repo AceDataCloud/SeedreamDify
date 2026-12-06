@@ -1,14 +1,14 @@
 <!-- Generated from README.md by AceDataCloud/Index plans/plugin-readme-audit/render_channel_readmes.py. -->
 
-# Seedream for Dify: step-by-step guide
+# Seedream for Dify
 
-Generate a Seedream image. This guide takes you from your first API key to the result in a Dify Workflow. Ace Data Cloud publishes this independent integration and claims no affiliation with or endorsement by ByteDance. Credential screens may look different depending on your Dify version.
+Generate a Seedream image. Ace Data Cloud publishes this independent integration and claims no affiliation with or endorsement by ByteDance.
 
 [Read in Simplified Chinese](README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
 
-## 1. Install the correct plugin
+## 1. Install
 
-Open [Seedream by acedatacloud](https://marketplace.dify.ai/plugin/acedatacloud/seedream) in Dify Marketplace. Check the author is **acedatacloud**, choose **Install**, and select your Dify workspace. In your Dify workspace, open **Integrations → Tools → Tool Plugin** and select **Seedream**. Its card should say **From Marketplace**.
+Open [Seedream](https://marketplace.dify.ai/plugin/acedatacloud/seedream) in Dify Marketplace, choose **Install**, and select your workspace. In Dify, open **Integrations → Tools → Tool Plugin → Seedream**.
 
 If your Dify server cannot open Marketplace, ask its administrator to enable outbound access and plugin installation. The plugin needs HTTPS to `api.acedata.cloud`.
 
