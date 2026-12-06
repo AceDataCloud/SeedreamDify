@@ -1,14 +1,14 @@
 <!-- Generated from readme/README_zh_Hans.md by AceDataCloud/Index plans/plugin-readme-audit/render_channel_readmes.py. -->
 
-# Seedream Dify 插件：手把手教程
+# Seedream Dify 插件
 
-生成一张 Seedream 图片。从获取 Key 开始，按下面步骤在 Dify 中看到第一次结果。Ace Data Cloud 提供此独立集成，未声称与字节跳动存在隶属关系或获得背书。凭据界面会因 Dify 版本而异。
+生成一张 Seedream 图片。Ace Data Cloud 提供此独立集成，未声称与字节跳动存在隶属关系或获得背书。
 
 [English](README.md) · [当前模型和价格](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
 
-## 1. 安装正确的插件
+## 1. 安装插件
 
-打开 [Seedream 官方市场页](https://marketplace.dify.ai/plugin/acedatacloud/seedream)，确认作者是 **acedatacloud**，点击 **Install（安装）**并选择你的 Dify 工作区。回到 Dify，进入 **Integrations（集成）→ Tools（工具）→ Tool Plugin（工具插件）**，找到 **Seedream**，卡片应显示 **From Marketplace**。
+在 Dify Marketplace 打开 [Seedream](https://marketplace.dify.ai/plugin/acedatacloud/seedream)，点击 **Install（安装）**并选择工作区。在 Dify 中打开 **Integrations → Tools → Tool Plugin → Seedream**。
 
 如果无法访问市场，请让 Dify 管理员检查安装权限和网络；插件需要能通过 HTTPS 连接 `api.acedata.cloud`。
 
