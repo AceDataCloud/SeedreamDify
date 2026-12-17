@@ -65,7 +65,7 @@ This example uses Seedream 5.0 Lite at 2K. Editing needs the **Image** reference
 
 ## 5. Wait for the same task and map the result
 
-Select **Seedream Retrieve Task**. In **Task ID**, click the variable picker (or type `/`) and choose **Seedream → task_id**. It must be the output variable from the generation node, not its name typed as plain text. Set **Wait up to seconds** to `240`; leave Trace ID empty for this example.
+Select **Seedream Retrieve Task**. In **Task ID**, click the variable picker (or type `/`) and choose **Seedream → task_id**. Bind the generation node’s output variable and set **Wait up to seconds** to `240`.
 
 Select **Output**, click **+** to add output fields, and choose the variables below from **Retrieve completed task**:
 

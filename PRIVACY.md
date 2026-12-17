@@ -1,4 +1,4 @@
-# Privacy policy — Seedream by Ace Data Cloud
+# Privacy policy — Seedream
 
 Ace Data Cloud publishes this independent integration and claims no affiliation with or endorsement by ByteDance.
 

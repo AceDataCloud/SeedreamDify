@@ -67,7 +67,7 @@ A studio headshot of a fictional adult person with short dark hair, looking stra
 
 ## 5. 绑定同一个任务并等待结果
 
-选中 **Seedream Retrieve Task**。在 **Task ID（任务 ID）**框点击变量选择器（或输入 `/`），选择 **Seedream → task_id**。必须选生成节点的输出变量，不能把变量名称作为普通文字输入。**Wait up to seconds（最长等待秒数）**填 `240`，本例 Trace ID 留空。
+选中 **Seedream Retrieve Task**。在 **Task ID（任务 ID）**框点击变量选择器（或输入 `/`），选择 **Seedream → task_id**。绑定生成节点的任务 ID 输出变量，并将 **最长等待秒数** 设为 `240`。
 
 选中 **Output**，点击 **+** 添加以下输出，并从 **Retrieve completed task** 节点选择对应变量：
 
